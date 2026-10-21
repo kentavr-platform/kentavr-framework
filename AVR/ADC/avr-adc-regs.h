@@ -16,8 +16,8 @@
 //------------------------------------------------------------------------------------------------
 #define DEFINE_ADC_REGS(_CHANNEL_COUNT, _POWERSAVE, _POWERSAVE_BIT,           \
                         _CONTROL_A, _CONTROL_B, _MULTIPLEXER, _DATA,          \
-                        _MUX_MASK, _REFERENCE_MASK, _MUX_HIGH_BIT,             \
-                        _BIPOLAR_BIT, _POLARITY_BIT)                            \
+                        _MUX_MASK, _REFERENCE_MASK, _MUX_HIGH_BIT,            \
+                        _BIPOLAR_BIT, _POLARITY_BIT)                          \
 struct ADC_traits                                                             \
 {                                                                             \
     static constexpr uint8_t CHANNEL_COUNT = _CHANNEL_COUNT;                  \
@@ -41,8 +41,8 @@ struct ADC_traits                                                             \
     static constexpr uint8_t MUX_MASK = _MUX_MASK;                            \
     static constexpr uint8_t REFERENCE_MASK = _REFERENCE_MASK;                \
     static constexpr uint8_t MUX_HIGH_BIT = _MUX_HIGH_BIT;                    \
-    static constexpr uint8_t BIPOLAR_BIT = _BIPOLAR_BIT;                        \
-    static constexpr uint8_t POLARITY_BIT = _POLARITY_BIT;                      \
+    static constexpr uint8_t BIPOLAR_BIT = _BIPOLAR_BIT;                      \
+    static constexpr uint8_t POLARITY_BIT = _POLARITY_BIT;                    \
 };
 //------------------------------------------------------------------------------------------------
 #if defined(AVR_MEGA_8_FAMILY)
