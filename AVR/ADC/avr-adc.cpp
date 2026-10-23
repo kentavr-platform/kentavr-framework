@@ -3,10 +3,10 @@
  *
  * File: avr-adc.cpp
 //----------------------------------------------------------------------------------------------*/
-#include "avr-adc.h"
-#include "config.h"
 #include <avr/interrupt.h>
 #include <avr/pgmspace.h>
+#include "avr-adc.h"
+#include "config.h"
 //------------------------------------------------------------------------------------------------
 // static initializers
 volatile bool AVR_ADC :: active = false;
@@ -66,11 +66,7 @@ ResultCode AVR_ADC :: init(uint32_t adc_clock)
             selected_divider = divider;
         }
     }
-
-#ifdef ADC_HAS_POWER_CONTROL
-    clr_bit(regs :: POWERSAVE, regs :: POWERSAVE_BIT);
-#endif
-
+    power.enable_adc_power();
     regs :: CONTROL_A = selected_prescaler;
 
 #if defined(AVR_TINY_X5_FAMILY)
@@ -149,8 +145,8 @@ __inline uint16_t AVR_ADC :: calc_skip(ADC_Channel channel, ADC_reference refere
     if(is_differential(channel))
         return skip_125us;
 
-    if(channel == ADC_TEMPERATURE)
-        return skip_125us * 8;  // 1 ms is the longest settling time among supported temperature inputs
+    if(channel == regs :: TEMPERATURE_CHANNEL)
+        return skip_125us * 8; // 1 ms is the longest settling time among supported temperature inputs
 
     if(channel == ADC_VBG)
         return skip_125us * 10; // undocumented slow charge from VBG (experimentally got value)

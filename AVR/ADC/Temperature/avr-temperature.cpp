@@ -12,17 +12,11 @@
  * @details Uses default points at 25 C and 85 C. ATmega32U4 currently uses
  * provisional points for measurement-based adjustment; other supported MCUs use
  * typical datasheet points. These are not individual chip calibration.
- * @retval ERR_BAD_MODE The MCU has no supported built-in temperature sensor.
+ * @retval ERR_NOT_FOUND The MCU has no supported built-in temperature sensor.
  * @return Otherwise propagates the calibrated get() result.
  */
 ResultCode AVR_Temperature :: get(Temperature &result)
 {
-    if constexpr(!AVR_Temperature_traits :: exists)
-    {
-        result.valid = false;
-        return ERR_BAD_MODE;
-    }
-
     return get(result, { AVR_Temperature_traits :: TYPICAL_RAW_25C, 25000,
                          AVR_Temperature_traits :: TYPICAL_RAW_85C, 85000 });
 }
@@ -36,18 +30,18 @@ ResultCode AVR_Temperature :: get(Temperature &result)
  * conversions and temporarily suspends and resumes queued work in async mode.
  * On failure, clears result.valid and leaves the previous temperature unchanged.
  * @retval OK Temperature measured and converted.
- * @retval ERR_BAD_MODE The MCU has no supported built-in temperature sensor.
+ * @retval ERR_NOT_FOUND The MCU has no supported built-in temperature sensor.
  * @retval ERR_BAD_VALUE Calibration ADC codes are equal.
  * @return Propagates errors returned by AVR_ADC::get().
  */
 ResultCode AVR_Temperature :: get(Temperature &result, const AVR_Temperature_calibration &calibration)
 {
     result.valid = false;
-    if constexpr(!AVR_Temperature_traits :: exists)
-        return ERR_BAD_MODE;
+    if constexpr(ADC_traits :: TEMPERATURE_CHANNEL == NONE)
+        return ERR_NOT_FOUND;
 
     ADC_sample <10> sample;
-    ResultCode error = AVR_ADC :: get(sample, AVR_Temperature_traits :: CHANNEL,
+    ResultCode error = AVR_ADC :: get(sample, ADC_Channel(ADC_traits :: TEMPERATURE_CHANNEL),
                                               AVR_Temperature_traits :: REFERENCE);
     if(error != OK)
         return error;
@@ -60,7 +54,7 @@ ResultCode AVR_Temperature :: get(Temperature &result, const AVR_Temperature_cal
  * @param[out] result Temperature in milli-degrees Celsius and its validity flag.
  * @param sample Settled sensor sample acquired with the MCU-specific reference.
  * @details Uses the same default points as get(result).
- * @retval ERR_BAD_MODE The MCU has no supported built-in temperature sensor.
+ * @retval ERR_NOT_FOUND The MCU has no supported built-in temperature sensor.
  * @return Otherwise propagates the calibrated convert() result.
  */
 __inline ResultCode AVR_Temperature :: convert(Temperature &result, const ADC_sample <10> &sample)

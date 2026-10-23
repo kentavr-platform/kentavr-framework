@@ -39,7 +39,7 @@ Without calibration, MCU-specific defaults are used.
 
 ```cpp
 ADC_sample <10> sample;
-if(AVR_ADC :: get(sample, AVR_Temperature_traits :: CHANNEL,
+if(AVR_ADC :: get(sample, ADC_Channel(ADC_traits :: TEMPERATURE_CHANNEL),
                           AVR_Temperature_traits :: REFERENCE) == OK)
     console.log(sample.raw);
 ```
@@ -66,6 +66,6 @@ Calibration adjusts offset and slope; it does not remove noise.
 
 ### Results
 
-`get()` returns `OK`, `ERR_BAD_MODE` for an unsupported MCU,
+`get()` returns `OK`, `ERR_NOT_FOUND` for an unsupported MCU,
 `ERR_BAD_VALUE` for equal calibration codes, or an ADC error.
 On failure, `result.valid` is cleared and the previous temperature is retained.
