@@ -58,10 +58,10 @@ RESET. If the requested rate is below the selected peripheral's minimum,
 requested frequency is an upper bound; GPIO and interrupt overhead can make
 the actual low-speed clock slower. `enter_programming_mode()` asserts RESET
 and sends the programming-enable instruction. Call it before accessing the
-target. `leave_programming_mode()` releases RESET and, when `LowSpeedSPI` is
-active, returns MOSI, MISO, and SCK to high-impedance inputs. A later call to
-`enter_programming_mode()` claims those pins again. Call `forget_target()` before
-using the same driver instance with a different target.
+target. `leave_programming_mode()` disables the SPI master and returns
+MOSI, MISO, SCK, and RESET to inputs without pull-ups. Call `init()` again
+before starting the next session. Call `forget_target()` before using the
+same driver instance with a different target.
 
 
 ### Target operations
