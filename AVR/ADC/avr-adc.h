@@ -12,6 +12,9 @@
 #include "avr-adc-channels.h"
 #include "avr-adc-regs.h"
 //------------------------------------------------------------------------------------------------
+// Free the ADC name for an AVR_ADC instance. The register remains available as ADCW.
+#undef ADC
+//------------------------------------------------------------------------------------------------
 static constexpr uint32_t AVR_ADC_RECOMMENDED_CLOCK = 125000UL;
 //------------------------------------------------------------------------------------------------
 struct ADC_dispatcher;
