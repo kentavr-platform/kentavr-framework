@@ -174,15 +174,18 @@ ResultCode AVR_ISP <SPI, RST_PIN> :: enter_programming_mode()
     return result;
 }
 //------------------------------------------------------------------------------------------------
-/** Release target reset and leave programming mode. */
+/** Disable SPI and release the target pins without pull-ups. */
 template <class SPI, class RST_PIN>
 void AVR_ISP <SPI, RST_PIN> :: leave_programming_mode()
 {
     if(initialized)
-        GPIO <RST_PIN> :: write_high();
-
-    if(low_speed)
+    {
+        if(!low_speed)
+            SPI :: disable();
         LowSpeedSPI :: disable();
+        GPIO <RST_PIN> :: set_mode(INPUT_OPEN);
+        initialized = false;
+    }
 
     active = false;
     extended_address = 0;
