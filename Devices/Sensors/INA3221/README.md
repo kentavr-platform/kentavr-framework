@@ -1,6 +1,6 @@
 # INA3221
 
-Three-channel high-side shunt and bus voltage monitor.
+## Three-channel high-side shunt and bus voltage monitor.
 
 - Bus voltage from 0 to 26 V and bidirectional shunt voltage on each channel
 - Independent channel enables, programmable conversion times and averaging
@@ -15,9 +15,15 @@ Three-channel high-side shunt and bus voltage monitor.
 
 [TI datasheet](https://www.ti.com/lit/ds/symlink/ina3221.pdf) · [Local copy](INA3221.pdf)
 
-## KentAVR driver
+### KentAVR driver
 
-`Sensor_INA3221 ina(i2c_bus);` uses address `0x40`. Pass a 7-bit address from `0x40` through `0x43` to select another device, for example `Sensor_INA3221 ina(i2c_bus, 0x41);`.
+`Sensor_INA3221 ina(i2c_bus);`
+
+- uses default address `0x40`.
+
+`Sensor_INA3221 ina(i2c_bus, 0x41);`
+
+- Pass a 7-bit address from `0x40` to `0x43` to select another device.
 
 ### Read a channel
 
