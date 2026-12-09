@@ -25,7 +25,7 @@ struct B20_Family
     {
         struct __attribute__((packed))
         {
-            uint16_t            temperature;    // temperature value
+            int16_t             temperature;    // signed temperature in units of 1/16 deg C
             int8_t              TH;             // alarm over value
             int8_t              TL;             // alarm below value
             uint8_t             config;         // config (resolution)
@@ -48,7 +48,7 @@ struct S20_Family
     {
         struct __attribute__((packed))
         {
-            uint16_t            temperature;    // temperature value
+            int16_t             temperature;    // signed temperature in units of 1/2 deg C
             int8_t              TH;             // alarm over value
             int8_t              TL;             // alarm below value
             uint8_t             reserved[2];
@@ -56,7 +56,7 @@ struct S20_Family
             uint8_t             count_per_c;
             uint8_t             CRC;            // Dallas CRC8
         };
-        uint8_t raw[8];
+        uint8_t raw[9];
     };
 };
 //------------------------------------------------------------------------------------------------

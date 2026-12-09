@@ -1,8 +1,17 @@
 # DS18B20
-## Driver for the DS18B20 1-Wire temperature sensor
+
+## 1-Wire digital thermometer
+
+- Temperature measurement from −55 to +125 °C, with ±0.5 °C accuracy
+- Unique 64-bit ROM address and multiple devices on one data line
+- Selectable 9- to 12-bit resolution
+- Programmable lower and upper alarm thresholds and Alarm Search over 1-Wire
 
 
-### Summary
+[DS18B20 datasheet](DS18B20.pdf)
+
+### KentAVR driver
+
 `Sensor_DS18B20 sensor(bus, address);`
  - Use `bus` as a low-level [1-Wire interface](../../../Interfaces/OneWire)
  - Represents one physical `sensor` with a known `address`

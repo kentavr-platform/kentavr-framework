@@ -39,7 +39,7 @@ enum DS_Temp_Resolution
  *      sensor.set_resolution(BITS_10);
  *      sensor.start_conversion();
  *      ...
- *      sensor.get_temperature(temp);
+ *      sensor.read_temperature(temp);
  *      ...
  *      sensor.set_alarm(15, 25);
  *  }

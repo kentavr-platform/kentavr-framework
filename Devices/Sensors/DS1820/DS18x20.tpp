@@ -103,7 +103,9 @@ __inline ResultCode Protocol_DS18x20 <Bus, Family> :: read_temperature(Temperatu
     }
     else
     {
-        result.millis_celsius = (int32_t) scratchpad.temperature / 2 * 1000 - 250
+        int16_t raw_temperature = scratchpad.temperature;
+        clr_bit(raw_temperature, 0);   // discard the 0.5 deg C bit before interpolation
+        result.millis_celsius = (int32_t) raw_temperature / 2 * 1000 - 250
                                 + (int32_t)(scratchpad.count_per_c - scratchpad.count_remain)
                                 * 1000 / scratchpad.count_per_c;
     }

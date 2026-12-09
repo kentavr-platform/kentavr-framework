@@ -31,7 +31,7 @@
  *      Sensor_DS1820 sensor(bus, addr);
  *      sensor.start_conversion();
  *      ...
- *      sensor.get_temperature(temp);
+ *      sensor.read_temperature(temp);
  *      ...
  *      sensor.set_alarm(15, 25);
  *  }
@@ -42,7 +42,7 @@
  *  bus.find_reset(addr);
  *  while(bus.find_alarm(addr))
  *  {
- *      Sensor_DS18B20 alarm_sensor(bus, addr);
+ *      Sensor_DS1820 alarm_sensor(bus, addr);
  *      if(!alarm_sensor.is_valid()) continue;
  *      alarm_sensor.read_temperature(temp);
  *      if(temp.is_valid())
