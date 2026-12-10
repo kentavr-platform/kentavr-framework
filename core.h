@@ -58,6 +58,7 @@
 #include "Devices/Sensors/DS18S20/DS18S20.h"
 #include "Devices/Sensors/DS18B20/DS18B20.h"
 #include "Devices/Sensors/INA3221/INA3221.h"
+#include "Devices/Sensors/MAX6675/MAX6675.h"
 #include "Devices/RTC/DS3231/DS3231.h"
 //------------------------------------------------------------------------------------------------
 #endif
