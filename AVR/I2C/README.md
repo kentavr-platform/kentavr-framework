@@ -152,6 +152,10 @@ i2c.wait();
 ```
 
 `wait()` is normally not needed in application code, because blocking `send(...)` and `receive(...)` call it internally.
+Blocking writes read 1 to 255 bytes directly from the caller, independent of `TX_BUF_SIZE`.
+The ISR requests STOP and clears the software busy flag. In application code, `wait()` also
+waits for hardware to clear TWSTO. Call it before reusing the bus after asynchronous work.
+There is no timeout for a stalled transfer or STOP.
 
 
 ### Result codes
@@ -165,7 +169,7 @@ Common master transfer results:
 | `ERR_BAD_PARAMETER` | Invalid pointer, size, or read address |
 | `ERR_NOT_FOUND` | Slave address was not acknowledged |
 | `ERR_REJECTED` | First data byte was rejected by slave |
-| `ERR_ABORTED` | Slave stopped accepting data after transfer started |
+| `ERR_ABORTED` | Slave stopped accepting data, or a blocking transfer ended through bus reset or disable() |
 
 
 ### Slave mode

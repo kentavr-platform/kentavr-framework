@@ -145,7 +145,10 @@ __inline void TWI <N, TX_BUF_SIZE> :: interrupt()
         break;
     case TW_BUS_ERROR:
     default:
-        _reset();
+        if(mode == I2C_MASTER && busy)
+            _complete(ERR_ABORTED);
+        else
+            _reset();
         break;
     }
 }
@@ -296,7 +299,7 @@ __inline ResultCode TWI <N, TX_BUF_SIZE> :: send(uint8_t address,
     if(busy)
         return ERR_BUSY;
 
-    if(!data || !size || size > TX_BUF_SIZE)
+    if(!data || !size || (callback && size > TX_BUF_SIZE))
         return ERR_BAD_PARAMETER;
 
     busy = true;
@@ -314,7 +317,7 @@ __inline ResultCode TWI <N, TX_BUF_SIZE> :: send(uint8_t address,
         return OK;
     }
 
-    // blocking mode
+    master.result = ERR_ABORTED;  // prevent returning previous send result in case of aborting
     master.buf = (uint8_t*) data;
     _start();
     wait();
@@ -375,16 +378,15 @@ __inline ResultCode TWI <N, TX_BUF_SIZE> :: receive(uint8_t address,
     master.size = size;
     master.index = 0;
     master.tries_left = max_tries;
+    master.callback = callback;
     if(callback)
     {
         // non-blocking mode
-        master.callback = callback;
         _start();
         return OK;
     }
 
-    // blocking mode
-    master.callback = nullptr;      // clear potentiall previous callback
+    master.result = ERR_ABORTED;  // prevent returning previous receive result in case of aborting
     _start();
     wait();
     return master.result;
@@ -410,7 +412,9 @@ __inline bool TWI <N, TX_BUF_SIZE> :: is_busy()
 /**
  * @brief Wait until the active master transfer is completed.
  *
- * Blocks in a spin loop while the driver busy flag is set.
+ * Waits for the ISR to finish and for hardware to release STOP. The ISR
+ * only requests STOP. Issuing START before TWSTO clears can lose the
+ * next transaction. As with the transfer itself, there is no timeout.
  *
  * This method is used internally by blocking send() and receive() calls.
  * It relies on TWI interrupts to advance and complete the transfer.
@@ -423,6 +427,7 @@ template <uint8_t N, uint8_t TX_BUF_SIZE>
 __inline void TWI <N, TX_BUF_SIZE> :: wait()
 {
     while(busy);
+    while(test_bit(regs :: CR, regs :: STO));
 }
 //------------------------------------------------------------------------------------------------
 /**

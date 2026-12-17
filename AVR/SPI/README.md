@@ -5,7 +5,7 @@
 ### Summary
 
  - Provides two SPI master implementations: dedicated hardware SPI and SPI mode on a USART
- - The dedicated hardware `SPI` implementation supports master and slave operation
+ - The dedicated hardware `SPI` implementation supports master and slave operation on classic AVR
  - `USART_SPI` uses a USART peripheral as an SPI master
  - Supports blocking and interrupt-driven non-blocking transfers
  - Uses compile-time peripheral selection and fixed-size TX buffers
@@ -46,7 +46,7 @@ enabled instance. Blocking TX reads directly from the caller's buffer, and
 
 ### Basic workflow
 
-1. Enable a supported instance with `ENABLE_SPI0(...)`, `ENABLE_SPI1(...)`, or
+1. Enable a supported instance with `ENABLE_SPI0(...)` or
    an instance macro such as `ENABLE_USART_SPI0(...)` in `config.h`.
 2. Initialize it with `init_master(...)` or, for hardware `SPI` only,
    `init_slave(...)`.

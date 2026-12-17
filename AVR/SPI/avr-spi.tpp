@@ -30,7 +30,7 @@ template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline ResultCode SPI <N, TX_BUF_SIZE> :: init_master(uint32_t frequency,
     SPI_Clock_Mode clock_mode, SPI_Bit_Order bit_order)
 {
-    if(busy)
+    if(active)
         return ERR_BUSY;
 
     if(frequency == 0 || frequency > F_CPU / 2 || frequency < (F_CPU + 127UL) / 128UL)
@@ -72,7 +72,7 @@ __inline ResultCode SPI <N, TX_BUF_SIZE> :: init_master(uint32_t frequency,
 template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline ResultCode SPI <N, TX_BUF_SIZE> :: init_slave(const SPI_Slave_Config &config)
 {
-    if(busy)
+    if(active)
         return ERR_BUSY;
 
     if(!config.callback)
@@ -99,20 +99,11 @@ template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline void SPI <N, TX_BUF_SIZE> :: configure(SPI_Clock_Mode clock_mode, SPI_Bit_Order bit_order,
                                                 bool master, uint8_t prescaler, bool double_speed)
 {
-#if defined(AVR_DX_FAMILY)
-    regs :: INT_MASK = 0;
-    regs :: CONTROL_B = (uint8_t) clock_mode;
-#endif
-
     uint8_t control = _bit(regs :: ENABLE);
 
     if(master)
     {
-#if defined(AVR_DX_FAMILY)
-        set_bit(regs :: CONTROL_B, regs :: SS_DISABLE);
-#else
         GPIO <typename pins :: SS>   :: set_mode(OUTPUT_HIGH);  // this disables slave sense
-#endif
         GPIO <typename pins :: MOSI> :: set_mode(OUTPUT_LOW);
         GPIO <typename pins :: MISO> :: set_mode(INPUT_OPEN);
         if(clock_mode >= SPI_CLOCK_MODE_2)
@@ -134,16 +125,6 @@ __inline void SPI <N, TX_BUF_SIZE> :: configure(SPI_Clock_Mode clock_mode, SPI_B
 
     control |= uint8_t(prescaler << regs :: PRESCALE);
 
-#if defined(AVR_DX_FAMILY)
-    if(double_speed)
-        set_bit(control, regs :: DOUBLE);
-    // Normal mode: read STATUS then DATA to clear IF and WRCOL
-    const uint8_t status = regs :: STATUS; (void) status;   // read status to clear it
-    const uint8_t data = regs :: DATA; (void) data;         // read data to clear it
-    regs :: CONTROL = control;
-    regs :: INT_MASK = _bit(regs :: INTERRUPT);
-#else
-
     if(clock_mode & 1)
         set_bit(control, regs :: PHASE);
     if(clock_mode & 2)
@@ -153,7 +134,6 @@ __inline void SPI <N, TX_BUF_SIZE> :: configure(SPI_Clock_Mode clock_mode, SPI_B
     const uint8_t data = regs :: DATA; (void) data;         // read data to clear it
     set_bit(control, regs :: INTERRUPT);
     regs :: CONTROL = control;
-#endif
 }
 //------------------------------------------------------------------------------------------------
 /**
@@ -168,15 +148,10 @@ __inline void SPI <N, TX_BUF_SIZE> :: disable()
 {
     ATOMIC_BLOCK
     {
-        #if defined(AVR_DX_FAMILY)
-            regs :: INT_MASK = 0;
-        #endif
         regs :: CONTROL = 0;
-        if(busy)
-            master.result = ERR_ABORTED;
         master.callback = nullptr;
         mode = SPI_DISABLED;
-        busy = false;
+        active = Idle;
     }
 }
 //------------------------------------------------------------------------------------------------
@@ -188,7 +163,7 @@ __inline void SPI <N, TX_BUF_SIZE> :: disable()
 template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline bool SPI <N, TX_BUF_SIZE> :: is_busy()
 {
-    return busy;
+    return active;
 }
 //------------------------------------------------------------------------------------------------
 /**
@@ -201,7 +176,7 @@ __inline bool SPI <N, TX_BUF_SIZE> :: is_busy()
 template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline void SPI <N, TX_BUF_SIZE> :: wait()
 {
-    while(busy);
+    while(active);
 }
 //------------------------------------------------------------------------------------------------
 /**
@@ -322,72 +297,88 @@ __inline ResultCode SPI <N, TX_BUF_SIZE> :: transfer(const uint8_t *tx, uint8_t 
     if(!size || (!tx && !rx))
         return ERR_BAD_PARAMETER;
 
-    if(mode != SPI_MASTER)
-        return ERR_BAD_MODE;
+    {
+        ATOMIC_BLOCK
+        if(mode != SPI_MASTER)
+            return ERR_BAD_MODE;
+        if(active != Idle)
+            return ERR_BUSY;
 
-    if(busy)
-        return ERR_BUSY;
-
-    if(tx && callback && size > TX_BUF_SIZE)
-        return ERR_BAD_PARAMETER;
+        if(!callback)
+        {
+            active = Polling;
+            clr_bit(regs :: CONTROL, regs :: INTERRUPT);
+            regs :: DATA = tx ? *tx : 0xFF;
+        }
+    }
 
     if(!callback)
         return polling_transfer(tx, rx, size);
 
-    master.tx = tx;
-    if(tx)
+    if(tx && size > TX_BUF_SIZE)
+        return ERR_BAD_PARAMETER;
+
+    if constexpr(TX_BUF_SIZE > 0)
     {
-        memcpy(tx_buf, tx, size);
-        master.tx = tx_buf;
+        if(tx)
+        {
+            memcpy(tx_buf, tx, size);
+            tx = tx_buf;
+        }
     }
+    master.tx = tx;
     master.rx = rx;
     master.count = size;
     master.index = 0;
     master.callback = callback;
-    master.result = ERR_UNKNOWN;
-    busy = true;
+    active = Async;
 
     _start();
     return OK;
 }
 //------------------------------------------------------------------------------------------------
-/** @brief Transfer bytes by polling the peripheral instead of servicing an ISR per byte. */
+/** @brief Poll the transfer started by transfer(), including the last received byte. */
 template <uint8_t N, uint16_t TX_BUF_SIZE>
 __inline ResultCode SPI <N, TX_BUF_SIZE> :: polling_transfer(const uint8_t *tx, uint8_t *rx,
                                                             uint16_t size)
 {
-    busy = true;
-    master.callback = nullptr;
-#if defined(AVR_DX_FAMILY)
-    regs :: INT_MASK = 0;
-#else
-    clr_bit(regs :: CONTROL, regs :: INTERRUPT);
-#endif
-
-    for(uint16_t i = 0; i < size; ++i)
+    // disable() can stop the clock before the completion flag is set.
+    auto wait_byte = []()
     {
-        regs :: DATA = tx ? tx[i] : 0xFF;
-        while(!(regs :: STATUS & _bit(regs :: TRANSFER_COMPLETE)))
-        {
-            if(!busy || mode != SPI_MASTER)
-                return ERR_ABORTED;
-        }
-        const uint8_t received = regs :: DATA;
-        if(rx)
-            rx[i] = received;
-        if(!busy || mode != SPI_MASTER)
+        while(active == Polling)
+            if(test_bit(regs :: STATUS, regs :: TRANSFER_COMPLETE))
+                return true;
+        return false;
+    };
+
+    // The first byte is already shifting. Prepare the next one while SCK is active.
+    for(uint16_t i = 1; i < size; ++i)
+    {
+        const uint8_t next = tx ? tx[i] : 0xFF;
+        if(!wait_byte())
             return ERR_ABORTED;
+
+        // An ISR could have cancelled this transfer and started another one.
+        ATOMIC_BLOCK
+        if(active != Polling)
+            return ERR_ABORTED;
+        const uint8_t received = regs :: DATA;
+        regs :: DATA = next;
+        if(rx)
+            *rx++ = received;
     }
 
-    master.result = OK;
-#if defined(AVR_DX_FAMILY)
-    regs :: INT_MASK = _bit(regs :: INTERRUPT);
-#else
-    set_bit(regs :: CONTROL, regs :: INTERRUPT);
-#endif
-    if(!busy || mode != SPI_MASTER)
+    if(!wait_byte())
         return ERR_ABORTED;
-    busy = false;
+
+    ATOMIC_BLOCK
+    if(active != Polling)
+        return ERR_ABORTED;
+    const uint8_t received = regs :: DATA;
+    if(rx)
+        *rx = received;
+    set_bit(regs :: CONTROL, regs :: INTERRUPT);
+    active = Idle;
     return OK;
 }
 //------------------------------------------------------------------------------------------------
@@ -399,7 +390,7 @@ __inline void SPI <N, TX_BUF_SIZE> :: _start()
 }
 //------------------------------------------------------------------------------------------------
 /**
- * @brief Store the master transfer result and invoke its optional callback.
+ * @brief Release the bus and pass the result to the master completion callback.
  * @param result Result passed to the completion callback.
  */
 template <uint8_t N, uint16_t TX_BUF_SIZE>
@@ -407,8 +398,7 @@ __inline void SPI <N, TX_BUF_SIZE> :: complete(ResultCode result)
 {
     auto callback = master.callback;
     master.callback = nullptr;
-    master.result = result;
-    busy = false;
+    active = Idle;
     if(callback)
         callback(result);  // The callback may already have started the next operation.
 }

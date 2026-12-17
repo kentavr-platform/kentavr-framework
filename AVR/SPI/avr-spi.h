@@ -34,7 +34,8 @@ public:
 private:
     using regs = SPI_traits <N>;
     static inline volatile SPI_Mode mode = SPI_DISABLED;
-    static inline volatile bool busy = false;
+    enum Transfer : uint8_t { Idle = 0, Polling, Async };
+    static inline volatile Transfer active = Idle;
     static inline uint8_t tx_buf[TX_BUF_SIZE];
     static struct MasterState
     {
@@ -43,7 +44,6 @@ private:
         uint16_t count = 0;
         uint16_t index = 0;
         void (*callback)(ResultCode) = nullptr;
-        ResultCode result = ERR_UNKNOWN;
     } master;
     static inline SPI_Slave_Config slave;
     static void         configure(SPI_Clock_Mode clock_mode, SPI_Bit_Order bit_order,

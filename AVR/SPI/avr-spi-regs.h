@@ -33,42 +33,9 @@ struct SPI_traits <N>                                           \
     static constexpr uint8_t TRANSFER_COMPLETE = SPIF;          \
 };
 //------------------------------------------------------------------------------------------------
-#define DEFINE_SPI_DX_REGS(N, _SPI)                             \
-template <>                                                     \
-struct SPI_traits <N>                                           \
-{                                                               \
-    static constexpr bool exists              = true;           \
-    static inline volatile uint8_t& CONTROL   = _SPI.CTRLA;     \
-    static inline volatile uint8_t& CONTROL_B = _SPI.CTRLB;     \
-    static inline volatile uint8_t& INT_MASK  = _SPI.INTCTRL;   \
-    static inline volatile uint8_t& STATUS    = _SPI.INTFLAGS;  \
-    static inline volatile uint8_t& DATA      = _SPI.DATA;      \
-    static constexpr uint8_t ENABLE           = SPI_ENABLE_bp;  \
-    static constexpr uint8_t MASTER           = SPI_MASTER_bp;  \
-    static constexpr uint8_t ORDER            = SPI_DORD_bp;    \
-    static constexpr uint8_t PRESCALE         = SPI_PRESC_0_bp; \
-    static constexpr uint8_t DOUBLE           = SPI_CLK2X_bp;   \
-    static constexpr uint8_t INTERRUPT        = SPI_IE_bp;      \
-    static constexpr uint8_t TRANSFER_COMPLETE = SPI_IF_bp;     \
-    static constexpr uint8_t SS_DISABLE       = SPI_SSD_bp;     \
-};
-//------------------------------------------------------------------------------------------------
-# if defined(SPI_STC_vect)
-  // classic families style
+#if defined(SPI_STC_vect)
   DEFINE_SPI_REGS(0, SPCR, SPSR, SPDR, SPE, MSTR, DORD, CPHA, CPOL, SPR0, SPI2X, SPIE)
   #define SPI0_SUPPORTED
-#elif defined(SPI0_INT_vect)
-  // Dx family style
-  DEFINE_SPI_DX_REGS(0, SPI0)
-  #define SPI0_SUPPORTED
-  #undef SPI0  // release MCU register names to use SPI1 as a type
-#endif
-
-#if defined(SPI1_INT_vect)
-  // SPI1 exists in DX_FAMILY only
-  DEFINE_SPI_DX_REGS(1, SPI1)
-  #define SPI1_SUPPORTED
-  #undef SPI1  // release MCU register names to use SPI1 as a type
 #endif
 //------------------------------------------------------------------------------------------------
 #endif // AVR_SPI_REGS_H
