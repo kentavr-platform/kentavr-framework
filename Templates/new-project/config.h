@@ -26,6 +26,13 @@
 
 //------------------------------------------------------------------------------------------------
 /**
+    Enable the global watchdog instance and disable the watchdog during startup.
+    Call watchdog.enable() with the desired timeout and mode to start it.
+                                                                                                */
+// #define ENABLE_WATCHDOG
+
+//------------------------------------------------------------------------------------------------
+/**
     Select hardware timers used by the application.
 
     Enable a timer here before using TimerN in application code. The timer still
