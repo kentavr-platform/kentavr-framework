@@ -45,7 +45,6 @@ debug.write(_flash("FLASH TEXT\n"));
 
 ### Minimal example
 ```cpp
-#include "Framework/core.h"
 SerialBitOut <D1, 115200> debug;
 
 int main()
@@ -59,8 +58,6 @@ int main()
 
 `SerialBitOut` provides the stream methods expected by `Console`. So you can use it for [console](../../Services/Console) transport as well:
 ```cpp
-#include "Framework/core.h"
-
 SerialBitOut <D1, 2000000> transport;
 Console console(transport);
 

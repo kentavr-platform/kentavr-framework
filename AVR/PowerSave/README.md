@@ -6,7 +6,7 @@
 
  - Enters an explicitly selected sleep mode
  - Controls power for UART, SPI, I2C, timers, ADC, USB, USI, and the comparator
- - Provides the global object `power`, included by `core.h`
+ - Provides the global object `power`
  - Requires no initialization, configuration macro, or dedicated ISR
 
 

@@ -10,17 +10,6 @@ compile-time GPIO, hardware peripheral drivers, communication interfaces,
 device drivers, and common firmware services without dynamic allocation or an
 Arduino dependency.
 
-Application code normally uses the single framework entry point:
-
-```cpp
-#include "Framework/core.h"
-#include "config.h"
-```
-
-`core.h` makes the complete framework API available. Individual framework
-headers do not need to be included by the application.
-
-
 ### Directory structure
 
 | Directory | Purpose |
@@ -54,7 +43,6 @@ peripheral still has to be configured and started in application code.
 ### Minimal application
 
 ```cpp
-#include "Framework/core.h"
 #include "config.h"
 
 GPIO <B0> led;

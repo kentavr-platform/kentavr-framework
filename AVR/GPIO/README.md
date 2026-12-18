@@ -61,7 +61,6 @@ unwanted pulse during mode changes.
 
 ### Minimal example
 ```cpp
-#include "Framework/core.h"
 GPIO <A0> led;
 int main()
 {

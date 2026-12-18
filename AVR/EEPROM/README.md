@@ -10,14 +10,6 @@
  - Uses `eeprom_update_*` functions for writes, avoiding unnecessary EEPROM cell rewrites
  - Exposes a global `EEPROM` object for common use
 
-The module is available through:
-```cpp
-#include "Framework/AVR/EEPROM/avr-eeprom.h"
-```
-
-It is also included by `core.h`.
-
-
 ### Typical usage and definitions
 
 Any of the following code styles may be used.

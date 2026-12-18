@@ -12,11 +12,6 @@
  - Discards settling conversions after input or reference changes when required
  - Returns raw 10-bit samples with helpers for conversion to millivolts
 
-The module is included by `core.h`:
-```cpp
-#include "core.h"
-```
-
 Blocking reads require no setup macro. Define `ENABLE_ADC_ASYNC_MODE` in
 `config.h` to enable queued conversions.
 

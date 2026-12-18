@@ -10,11 +10,6 @@
  - Accepts the timeout callback as the last parameter of `enable(...)`
  - Disables the watchdog during early startup on supported classic AVR targets
 
-The module is included by `core.h`:
-```cpp
-#include "core.h"
-```
-
 No setup macro is required in `config.h`. The application selects the mode
 explicitly when calling `enable(...)`.
 
