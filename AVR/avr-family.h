@@ -1,13 +1,12 @@
 /*------------------------------------------------------------------------------------------------
  * Project: KentAVR Framework
- * File: avr-mcu.h
+ * File: avr-family.h
 //----------------------------------------------------------------------------------------------*/
-#ifndef AVR_MCU_H
-#define AVR_MCU_H
-#include <avr/io.h>
+#ifndef AVR_FAMILY_H
+#define AVR_FAMILY_H
 //------------------------------------------------------------------------------------------------
 /**
- * @file avr-mcu.h
+ * @file avr-family.h
  * @brief MCU family and subfamily classification.
  *
  * Exactly one broad family and one subfamily macro are defined for each MCU.
@@ -681,7 +680,7 @@
   #define AVR_EB_FAMILY
 
 #else
-  #error "MCU is not listed in AVR/avr-mcu.h"
+  #error "MCU is not listed in AVR/avr-family.h"
 #endif
 //------------------------------------------------------------------------------------------------
-#endif // AVR_MCU_H
+#endif // AVR_FAMILY_H

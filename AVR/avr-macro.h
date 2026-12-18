@@ -6,7 +6,7 @@
 #ifndef AVR_MACRO_H
 #define AVR_MACRO_H
 //------------------------------------------------------------------------------------------------
-#include <avr/pgmspace.h>
+#include <avr/io.h>
 //------------------------------------------------------------------------------------------------
 #define enable_interrupts()     __asm__ volatile ("sei")
 #define disable_interrupts()    __asm__ volatile ("cli")
@@ -20,8 +20,5 @@ public:
     ~AtomicBlock()  { SREG = sreg; }
 };
 #define ATOMIC_BLOCK            AtomicBlock _atomic_;
-//------------------------------------------------------------------------------------------------
-struct FlashStringWrapper { const char *str; };
-#define _flash(a)               (FlashStringWrapper{PSTR(a)})
 //------------------------------------------------------------------------------------------------
 #endif

@@ -7,8 +7,9 @@
 #define CORE_H
 //------------------------------------------------------------------------------------------------
 #include <stdint.h>
-#include "AVR/avr-mcu.h"
+#include <avr/io.h>
 #include <avr/interrupt.h>
+#include "AVR/avr-family.h"
 //------------------------------------------------------------------------------------------------
 // core modules
 #include "Core/oscillator.h"
@@ -22,6 +23,7 @@
 
 // hardware-specific drivers
 #include "AVR/avr-macro.h"
+#include "AVR/avr-flash.h"
 #include "AVR/avr-delay.h"
 #include "Core/reset.h"
 #include "Services/Console/debug.h"
