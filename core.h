@@ -59,6 +59,7 @@
 #include "Devices/Sensors/DS1820/DS1820.h"
 #include "Devices/Sensors/DS18S20/DS18S20.h"
 #include "Devices/Sensors/DS18B20/DS18B20.h"
+#include "Devices/Sensors/INA226/INA226.h"
 #include "Devices/Sensors/INA238/INA238.h"
 #include "Devices/Sensors/INA3221/INA3221.h"
 #include "Devices/Sensors/MAX6675/MAX6675.h"
