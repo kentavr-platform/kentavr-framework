@@ -8,7 +8,7 @@
 //------------------------------------------------------------------------------------------------
 #include "../Mono/mono.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 /** 128x64 ST756x window in 132-column RAM. */
 struct Lcd_profile
@@ -19,6 +19,6 @@ struct Lcd_profile
     static constexpr Mono_id id_source = Mono_id :: none;
     static constexpr uint8_t expected_id = 0xff;
 };
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #endif

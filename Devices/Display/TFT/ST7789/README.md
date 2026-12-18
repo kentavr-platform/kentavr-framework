@@ -47,7 +47,7 @@ void main(Reset_source)
         return;
     if(panel.init() != OK)
         return;
-    if(panel.fill_rect(4, 4, 32, 12, Colors :: red) != OK)
+    if(panel.fill_rect(4, 4, 32, 12, COLORS :: red) != OK)
         return;
 
     for(;;) {}

@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from buffer.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 template <class L, class P, bool F>
 bool Buffer <L, P, F> :: active() const
@@ -182,7 +182,7 @@ ResultCode Buffer <L, P, F> :: replay(Canvas &canvas, Renderer &renderer, MonoCo
     state.page = pages;
     return r;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 template <class T>
 template <class Renderer>

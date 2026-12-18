@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from geometry.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 __inline Rect intersect(Rect clip, int32_t x, int32_t y, uint16_t w, uint16_t h)
 {
@@ -15,9 +15,9 @@ __inline Rect intersect(Rect clip, int32_t x, int32_t y, uint16_t w, uint16_t h)
     return {int16_t(larger(clip.left, x)), int16_t(larger(clip.top, y)),
             int16_t(smaller(clip.right, x + w)), int16_t(smaller(clip.bottom, y + h))};
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 __inline uint32_t magnitude(int32_t v)
 {
@@ -48,5 +48,5 @@ __inline uint16_t root(uint32_t value)
     }
     return result;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------

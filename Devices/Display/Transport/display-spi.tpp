@@ -8,7 +8,7 @@
 template <class Bus, class CS, class DC, class Reset>
 ResultCode Display_SPI <Bus, CS, DC, Reset> :: check() const
 {
-    if constexpr(display :: needs_irq <Bus>)
+    if constexpr(DISPLAY :: needs_irq <Bus>)
         if(!test_bit(SREG, SREG_I))
             return ERR_BAD_MODE;
     if(Bus :: get_mode() != SPI_MASTER)
@@ -24,7 +24,7 @@ ResultCode Display_SPI <Bus, CS, DC, Reset> :: init()
         return r;
     GPIO <CS> :: set_mode(OUTPUT_HIGH);
     GPIO <DC> :: set_mode(OUTPUT_HIGH);
-    if constexpr(!display :: same <Reset, NC>)
+    if constexpr(!DISPLAY :: same <Reset, NC>)
     {
         GPIO <Reset> :: set_mode(OUTPUT_LOW);
         mdelay(100);

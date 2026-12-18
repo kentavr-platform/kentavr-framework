@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from mono.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 template <class L, class P>
 ResultCode Mono_device <L, P> :: read_id(uint32_t &id)
@@ -113,7 +113,7 @@ ResultCode Mono_device <L, P> :: setup()
         auto r = control(cmd, size);
         if(r != OK)
             return r;
-        wait_ms(ms);
+        mdelay(ms);
     }
     return OK;
 }
@@ -173,5 +173,5 @@ ResultCode Mono_device <L, P> :: blank(uint8_t value)
     }
     return OK;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------

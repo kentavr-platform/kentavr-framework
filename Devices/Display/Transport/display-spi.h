@@ -8,20 +8,20 @@
 //------------------------------------------------------------------------------------------------
 #include "../display-types.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 template <class Bus>
 __inline constexpr bool needs_irq = false;
 //------------------------------------------------------------------------------------------------
 template <uint8_t N, uint16_t Size>
 __inline constexpr bool needs_irq <USART_SPI <N, Size>> = true;
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 /** Four-wire SPI. Application owns bus configuration and arbitration. */
 template <class Bus, class CS, class DC, class Reset = NC>
 class Display_SPI
 {
-    static_assert(!display :: same <DC, NC>,
+    static_assert(!DISPLAY :: same <DC, NC>,
                   "Four-wire SPI requires a D/C GPIO pin. DC cannot be NC");
 public:
     static constexpr bool i2c = false;

@@ -1,6 +1,6 @@
 # Drawing API
 
-The same `Graphics <Target>` implements TFT and buffered monochrome rendering. Call methods on the display itself or the canvas passed to `render_pages`. Use `Colors :: black`, `white`, `red`, `green`, `blue` in the `Colors` namespace, or `rgb565(255, 128, 0)`. Monochrome uses `MonoColor :: off` and `MonoColor :: on`.
+The same `Graphics <Target>` implements TFT and buffered monochrome rendering. Call methods on the display itself or the canvas passed to `render_pages`. Use `COLORS :: black`, `white`, `red`, `green`, `blue` in the `COLORS` namespace, or `rgb565(255, 128, 0)`. Monochrome uses `MonoColor :: off` and `MonoColor :: on`.
 
 | Call | Meaning |
 |---|---|
@@ -23,7 +23,7 @@ Coordinates are signed 16-bit integers relative to the upper left. X increases r
 ## Images
 
 ```cpp
-const uint16_t pixels[] = {Colors :: red, Colors :: green, Colors :: blue, Colors :: white};
+const uint16_t pixels[] = {COLORS :: red, COLORS :: green, COLORS :: blue, COLORS :: white};
 Bitmap image{pixels, 2, 2, 4, Bitmap :: rgb};
 static const uint8_t icon[] PROGMEM = {0x40, 0xe0, 0x40};
 Bitmap mask{flash_resource(icon), 3, 3, 1, Bitmap :: mask};

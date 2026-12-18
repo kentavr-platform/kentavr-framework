@@ -11,7 +11,7 @@
 #include "../../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
 /** GC9A01 initialization and mapping from visible pixels to controller RAM. */
-struct GC9A01_panel : display :: Tft_profile <240, 240, 240, 240, true, true, 5>
+struct GC9A01_panel : DISPLAY :: Tft_profile <240, 240, 240, 240, true, true, 5>
 {
     static constexpr uint32_t expected_id = 0x009a01;
 
@@ -71,8 +71,8 @@ struct GC9A01_panel : display :: Tft_profile <240, 240, 240, 240, true, true, 5>
 /** GC9A01 on four-wire SPI. Visible W x H at 0 degrees (240x240 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = void>
-using Display_GC9A01 = Graphics <display :: Tft <
+using Display_GC9A01 = Graphics <DISPLAY :: Tft <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, GC9A01_panel>>>;
+    DISPLAY :: Sized_panel <W, H, Panel, GC9A01_panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

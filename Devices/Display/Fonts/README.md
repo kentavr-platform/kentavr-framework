@@ -5,7 +5,7 @@ Include `KentAVR/Devices/Display/Fonts/font5x7.h` for the supplied font. The 810
 ```cpp
 auto f = font5x7();
 auto size = panel.measure_text(f, _far_flash("Температура"));
-auto result = panel.draw_text(0, 0, f, _far_flash("25 °C"), Colors :: white, &Colors :: black);
+auto result = panel.draw_text(0, 0, f, _far_flash("25 °C"), COLORS :: white, &COLORS :: black);
 ```
 
 X is the pen position. Y is the top of the line. An opaque draw covers the advance cell and the glyph bounding box, including overhang. Omit the background pointer for transparent foreground spans. Clear a fixed field before replacing a longer string. The six-pixel advance includes a blank column. Line height is eight and baseline is seven. A newline advances a line, CR is ignored and a tab advances one space. Invalid and truncated UTF-8 produce fallback glyphs. Decoding consumes the invalid prefix and leaves the next non-continuation byte for the next iteration.

@@ -11,7 +11,7 @@
 #include "../oled.h"
 //------------------------------------------------------------------------------------------------
 /** SSD1306_128x64 initialization. Each record starts with count and delay in milliseconds. */
-struct SSD1306_128x64 : display :: Oled_profile <128, 64>
+struct SSD1306_128x64 : DISPLAY :: Oled_profile <128, 64>
 {
     // clang-format off
     static __inline const uint8_t setup[] PROGMEM =
@@ -37,7 +37,7 @@ struct SSD1306_128x64 : display :: Oled_profile <128, 64>
 };
 //------------------------------------------------------------------------------------------------
 /** SSD1306_128x32 initialization. Each record starts with count and delay in milliseconds. */
-struct SSD1306_128x32 : display :: Oled_profile <128, 32>
+struct SSD1306_128x32 : DISPLAY :: Oled_profile <128, 32>
 {
     // clang-format off
     static __inline const uint8_t setup[] PROGMEM =
@@ -63,7 +63,7 @@ struct SSD1306_128x32 : display :: Oled_profile <128, 32>
 };
 //------------------------------------------------------------------------------------------------
 /** SSD1306_external initialization. Each record starts with count and delay in milliseconds. */
-struct SSD1306_external : display :: Oled_profile <128, 64>
+struct SSD1306_external : DISPLAY :: Oled_profile <128, 64>
 {
     // clang-format off
     static __inline const uint8_t setup[] PROGMEM =
@@ -89,7 +89,7 @@ struct SSD1306_external : display :: Oled_profile <128, 64>
 };
 //------------------------------------------------------------------------------------------------
 template <>
-struct display :: Default_panel <128, 32, SSD1306_128x64>
+struct DISPLAY :: Default_panel <128, 32, SSD1306_128x64>
 {
     using type = SSD1306_128x32;
 };
@@ -97,17 +97,17 @@ struct display :: Default_panel <128, 32, SSD1306_128x64>
 /** SSD1306 on four-wire SPI. Visible W x H at 0 degrees (128x64, 128x32 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           MonoMode Mode = MonoMode :: Frame, class Panel = void>
-using Display_SSD1306_SPI = typename display :: Mono_type <
+using Display_SSD1306_SPI = typename DISPLAY :: Mono_type <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, SSD1306_128x64>, Mode> :: type;
+    DISPLAY :: Sized_panel <W, H, Panel, SSD1306_128x64>, Mode> :: type;
 //------------------------------------------------------------------------------------------------
 /** SSD1306 on I2C. Visible W x H at 0 degrees (128x64, 128x32 built in).
  * Pass the seven-bit slave address to the constructor.
  */
 template <uint16_t W, uint16_t H, class Bus, class Reset = NC, MonoMode Mode = MonoMode :: Frame,
-          class Panel = void, uint8_t Packet = display :: default_packet>
-using Display_SSD1306_I2C = typename display :: Mono_type <
+          class Panel = void, uint8_t Packet = DISPLAY :: default_packet>
+using Display_SSD1306_I2C = typename DISPLAY :: Mono_type <
     Display_I2C <Bus, Reset, Packet>,
-    display :: Sized_panel <W, H, Panel, SSD1306_128x64>, Mode> :: type;
+    DISPLAY :: Sized_panel <W, H, Panel, SSD1306_128x64>, Mode> :: type;
 //------------------------------------------------------------------------------------------------
 #endif

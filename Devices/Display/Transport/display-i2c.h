@@ -8,13 +8,13 @@
 //------------------------------------------------------------------------------------------------
 #include "../display-types.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 __inline constexpr uint8_t default_packet = 32;
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 /** I2C displays with Co = 0 and D/C at bit 6. Pass the seven-bit slave address. */
-template <class Bus, class Reset = NC, uint8_t Packet = display :: default_packet>
+template <class Bus, class Reset = NC, uint8_t Packet = DISPLAY :: default_packet>
 class Display_I2C
 {
     static_assert(Packet >= 4, "I2C Packet must hold at least 4 bytes including the control byte");

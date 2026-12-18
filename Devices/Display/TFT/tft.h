@@ -8,7 +8,7 @@
 //------------------------------------------------------------------------------------------------
 #include "../display-types.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 /** W and H describe the visible area at 0 degrees. RW and RH describe the full controller RAM. */
 template <uint16_t W, uint16_t H, uint16_t RW = W, uint16_t RH = H, bool BGR = true,
@@ -106,7 +106,7 @@ public:
     /** Writes are synchronous. */
     ResultCode flush() const { return ready ? OK : ERR_BAD_MODE; }
 };
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #include "tft.tpp"
 //------------------------------------------------------------------------------------------------

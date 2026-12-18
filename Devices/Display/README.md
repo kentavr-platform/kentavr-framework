@@ -56,11 +56,11 @@ void main(Reset_source)
     if(r == OK)
         r = lcd.set_rotation(90);
     if(r == OK)
-        r = lcd.draw_text(8, 8, font5x7(), _far_flash("25 °C"), Colors :: white);
+        r = lcd.draw_text(8, 8, font5x7(), _far_flash("25 °C"), COLORS :: white);
     if(r == OK)
-        r = lcd.draw_rect(8, 24, 104, 12, Colors :: white);
+        r = lcd.draw_rect(8, 24, 104, 12, COLORS :: white);
     if(r == OK)
-        r = lcd.fill_rect(10, 26, 50, 8, Colors :: green);
+        r = lcd.fill_rect(10, 26, 50, 8, COLORS :: green);
     if(r != OK)
         return;
 
@@ -106,7 +106,7 @@ Coordinates start at the upper left. X increases to the right and Y increases do
 
 | Call | Effect |
 |---|---|
-| `lcd.clear(Colors :: black)` | Clear the entire drawing area, regardless of the clip |
+| `lcd.clear(COLORS :: black)` | Clear the entire drawing area, regardless of the clip |
 | `lcd.set_clip_rect(8, 24, 104, 12)` | Restrict subsequent drawing to a rectangle |
 | `lcd.reset_clip_rect()` | Restore the whole drawing area |
 | `lcd.set_rotation(90)` | Rotate the coordinate system clockwise and reset the clip. Redraw the scene afterwards. |

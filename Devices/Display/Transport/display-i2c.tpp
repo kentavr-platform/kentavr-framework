@@ -21,7 +21,7 @@ ResultCode Display_I2C <Bus, Reset, Packet> :: init()
     auto r = begin();
     if(r != OK)
         return r;
-    if constexpr(!display :: same <Reset, NC>)
+    if constexpr(!DISPLAY :: same <Reset, NC>)
     {
         GPIO <Reset> :: set_mode(OUTPUT_LOW);
         mdelay(10);

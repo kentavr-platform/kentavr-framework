@@ -11,7 +11,7 @@
 #include "../../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
 /** ST7735S initialization and mapping from visible pixels to controller RAM. */
-struct ST7735S_panel : display :: Tft_profile <128, 160, 132, 162, true, false, 5>
+struct ST7735S_panel : DISPLAY :: Tft_profile <128, 160, 132, 162, true, false, 5>
 {
     static constexpr bool shared_sda = true;
     // ID1 is 7Ch and ID2 bit 7 is set. The remaining bits are programmable.
@@ -51,13 +51,13 @@ struct ST7735S_80x160 : ST7735S_panel
 };
 //------------------------------------------------------------------------------------------------
 template <>
-struct display :: Default_panel <128, 128, ST7735S_panel>
+struct DISPLAY :: Default_panel <128, 128, ST7735S_panel>
 {
     using type = ST7735S_128x128;
 };
 //------------------------------------------------------------------------------------------------
 template <>
-struct display :: Default_panel <80, 160, ST7735S_panel>
+struct DISPLAY :: Default_panel <80, 160, ST7735S_panel>
 {
     using type = ST7735S_80x160;
 };
@@ -65,8 +65,8 @@ struct display :: Default_panel <80, 160, ST7735S_panel>
 /** ST7735S on four-wire SPI. Visible W x H at 0 degrees (128x160, 128x128, 80x160 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = void>
-using Display_ST7735S = Graphics <display :: Tft <
+using Display_ST7735S = Graphics <DISPLAY :: Tft <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, ST7735S_panel>>>;
+    DISPLAY :: Sized_panel <W, H, Panel, ST7735S_panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

@@ -8,7 +8,7 @@
 //------------------------------------------------------------------------------------------------
 #include "../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 enum class Mono_id : uint8_t
 {
@@ -61,7 +61,7 @@ public:
     /** Enter the panel's power saving mode or enable the display. */
     ResultCode set_sleep(bool sleep);
 };
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #include "mono.tpp"
 #include "direct.h"

@@ -10,7 +10,7 @@
 #include "../lcd.h"
 //------------------------------------------------------------------------------------------------
 /** ST7565_DOGM128 initialization. Each record starts with count and delay in milliseconds. */
-struct ST7565_DOGM128 : display :: Lcd_profile
+struct ST7565_DOGM128 : DISPLAY :: Lcd_profile
 {
     // clang-format off
     static __inline const uint8_t setup[] PROGMEM =
@@ -34,8 +34,8 @@ struct ST7565_DOGM128 : display :: Lcd_profile
 /** ST7565 on four-wire SPI. Visible W x H at 0 degrees (128x64 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           MonoMode Mode = MonoMode :: Frame, class Panel = void>
-using Display_ST7565 = typename display :: Mono_type <
+using Display_ST7565 = typename DISPLAY :: Mono_type <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, ST7565_DOGM128>, Mode> :: type;
+    DISPLAY :: Sized_panel <W, H, Panel, ST7565_DOGM128>, Mode> :: type;
 //------------------------------------------------------------------------------------------------
 #endif

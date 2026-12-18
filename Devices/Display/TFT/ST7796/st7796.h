@@ -12,7 +12,7 @@
 //------------------------------------------------------------------------------------------------
 /** ST7796S with the visible area starting at the first source and gate outputs. */
 template <uint16_t W, uint16_t H>
-struct ST7796_panel : display :: Tft_profile <W, H, 320, 480, true, true>
+struct ST7796_panel : DISPLAY :: Tft_profile <W, H, 320, 480, true, true>
 {
     static constexpr bool id4 = true;
     static constexpr uint32_t expected_id = 0x7796;
@@ -56,13 +56,13 @@ struct ST7796_panel : display :: Tft_profile <W, H, 320, 480, true, true>
 };
 //------------------------------------------------------------------------------------------------
 template <uint16_t W, uint16_t H>
-__inline constexpr bool display :: panel_size_valid <ST7796_panel <W, H>> =
+__inline constexpr bool DISPLAY :: panel_size_valid <ST7796_panel <W, H>> =
     ST7796_panel <W, H> :: valid_width && ST7796_panel <W, H> :: valid_height;
 //------------------------------------------------------------------------------------------------
 /** ST7796 on four-wire SPI. W = 1..320 and H = 1..480 at 0 degrees. Starts at 90 degrees. */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = ST7796_panel <W, H>>
-using Display_ST7796 = Graphics <display :: Tft <
-    Display_SPI <Bus, CS, DC, Reset>, display :: Sized_panel <W, H, Panel>>>;
+using Display_ST7796 = Graphics <DISPLAY :: Tft <
+    Display_SPI <Bus, CS, DC, Reset>, DISPLAY :: Sized_panel <W, H, Panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

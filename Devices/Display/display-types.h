@@ -31,15 +31,15 @@ constexpr Color565 rgb565(uint8_t r, uint8_t g, uint8_t b)
     return (uint16_t(r >> 3) << 11) | (uint16_t(g >> 2) << 5) | (b >> 3);
 }
 //------------------------------------------------------------------------------------------------
-namespace Colors
+namespace COLORS
 {
-constexpr Color565 black = 0, white = 0xffff, red = 0xf800, green = 0x07e0, blue = 0x001f;
+    constexpr Color565 black = 0, white = 0xffff, red = 0xf800, green = 0x07e0, blue = 0x001f;
 }
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
-template <class A, class B>
-__inline constexpr bool same = false;
+    template <class A, class B>
+    __inline constexpr bool same = false;
 //------------------------------------------------------------------------------------------------
 template <class A>
 __inline constexpr bool same <A, A> = true;
@@ -77,11 +77,6 @@ struct Panel_size <W, H, void, Default> : Default_panel <W, H, Default>
 template <uint16_t W, uint16_t H, class Panel, class Default = void>
 using Sized_panel = typename Panel_size <W, H, Panel, Default> :: type;
 
-__inline void wait_ms(uint8_t ms)
-{
-    while(ms--)
-        mdelay(1);
-}
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #endif

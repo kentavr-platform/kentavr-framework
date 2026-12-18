@@ -30,7 +30,7 @@ ResultCode Graphics <T> :: set_rotation(uint16_t degrees)
 template <class T>
 void Graphics <T> :: set_clip_rect(int16_t x, int16_t y, uint16_t w, uint16_t h)
 {
-    clip = display :: intersect({0, 0, int16_t(this->width()), int16_t(this->height())}, x, y, w, h);
+    clip = DISPLAY :: intersect({0, 0, int16_t(this->width()), int16_t(this->height())}, x, y, w, h);
 }
 //------------------------------------------------------------------------------------------------
 template <class T>
@@ -56,7 +56,7 @@ ResultCode Graphics <T> :: box(int32_t x, int32_t y, uint16_t w, uint16_t h, C c
 {
     if(!this->active())
         return ERR_BAD_MODE;
-    auto a = display :: intersect(clip, x, y, w, h);
+    auto a = DISPLAY :: intersect(clip, x, y, w, h);
     return a.empty() ? OK : T :: fill_rect(a.left, a.top, a.width(), a.height(), c);
 }
 //------------------------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ ResultCode Graphics <T> :: draw_rect(int16_t x, int16_t y, uint16_t w, uint16_t 
 template <class T>
 ResultCode Graphics <T> :: draw_line(int16_t x, int16_t y, int16_t u, int16_t v, C c)
 {
-    using namespace display;
+    using namespace DISPLAY;
     if(!this->active())
         return ERR_BAD_MODE;
     if(clip.empty())
@@ -145,7 +145,7 @@ ResultCode Graphics <T> :: draw_line(int16_t x, int16_t y, int16_t u, int16_t v,
 template <class T>
 ResultCode Graphics <T> :: draw_circle(int16_t x, int16_t y, uint16_t radius, C c)
 {
-    using namespace display;
+    using namespace DISPLAY;
     if(!this->active())
         return ERR_BAD_MODE;
     if(clip.empty())
@@ -176,7 +176,7 @@ ResultCode Graphics <T> :: draw_circle(int16_t x, int16_t y, uint16_t radius, C 
 template <class T>
 ResultCode Graphics <T> :: fill_circle(int16_t x, int16_t y, uint16_t radius, C c)
 {
-    using namespace display;
+    using namespace DISPLAY;
     if(!this->active())
         return ERR_BAD_MODE;
     const int32_t cx = x, cy = y;
@@ -243,7 +243,7 @@ template <class T>
 ResultCode Graphics <T> :: fill_triangle(int16_t x, int16_t y, int16_t u, int16_t v, int16_t a,
                                          int16_t b, C c)
 {
-    using namespace display;
+    using namespace DISPLAY;
     if(!this->active())
         return ERR_BAD_MODE;
     Point p{x, y}, q{u, v}, s{a, b};
@@ -282,7 +282,7 @@ ResultCode Graphics <T> :: mask(Rect a, Predicate ink, C fg, [[maybe_unused]] Ba
 {
     if(a.empty())
         return OK;
-    if constexpr(!display :: same <Background, decltype(nullptr)>)
+    if constexpr(!DISPLAY :: same <Background, decltype(nullptr)>)
         if(bg)
             return this->write_rect(a.left, a.top, a.width(), a.height(),
                                     [&](uint16_t i, uint16_t j) { return ink(i, j) ? fg : *bg; });
@@ -316,13 +316,13 @@ ResultCode Graphics <T> :: draw_bitmap(int16_t x, int16_t y, const Bitmap &image
         return OK;
     if(!image.valid())
         return ERR_BAD_PARAMETER;
-    auto a = display :: intersect(clip, x, y, image.width, image.height);
+    auto a = DISPLAY :: intersect(clip, x, y, image.width, image.height);
     if(a.empty())
         return OK;
     uint16_t dx = int32_t(a.left) - x, dy = int32_t(a.top) - y;
     if(image.format == Bitmap :: mask)
         return mask(a, [&](uint16_t i, uint16_t j) { return image.bit(dx + i, dy + j); }, fg, bg);
-    if constexpr(display :: same <C, Color565>)
+    if constexpr(DISPLAY :: same <C, Color565>)
     {
         // Cache the source row, including its stride and the left clipping offset.
         const uint32_t first = image.stride * dy + uint32_t(dx) * 2;

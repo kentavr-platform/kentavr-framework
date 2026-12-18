@@ -11,7 +11,7 @@
 #include "../../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
 /** NV3007 initialization and mapping from visible pixels to controller RAM. */
-struct NV3007_panel : display :: Tft_profile <168, 428, 168, 428, false, false, 5>
+struct NV3007_panel : DISPLAY :: Tft_profile <168, 428, 168, 428, false, false, 5>
 {
     static constexpr bool shared_sda = true;
     static constexpr uint32_t expected_id = 0x300701;
@@ -146,8 +146,8 @@ struct NV3007_panel : display :: Tft_profile <168, 428, 168, 428, false, false, 
 /** NV3007 on four-wire SPI. Visible W x H at 0 degrees (168x428 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = void>
-using Display_NV3007 = Graphics <display :: Tft <
+using Display_NV3007 = Graphics <DISPLAY :: Tft <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, NV3007_panel>>>;
+    DISPLAY :: Sized_panel <W, H, Panel, NV3007_panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

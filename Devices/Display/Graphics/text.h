@@ -8,7 +8,7 @@
 //------------------------------------------------------------------------------------------------
 #include "font.h"
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 __inline Image_source string_source(const char *s)
 {
@@ -26,6 +26,6 @@ __inline Image_source string_source(Flash_resource s)
 }
 //------------------------------------------------------------------------------------------------
 __inline uint32_t decode(const Image_source &s, uint32_t &pos);
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #endif

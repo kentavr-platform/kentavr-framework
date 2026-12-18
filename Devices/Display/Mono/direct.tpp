@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from direct.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 template <class L, class P>
 ResultCode Direct <L, P> :: set_rotation(uint16_t d)
@@ -83,5 +83,5 @@ ResultCode Direct <L, P> :: draw_text(uint16_t x, uint16_t y, const Font &font, 
     }
     return OK;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------

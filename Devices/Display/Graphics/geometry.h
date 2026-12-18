@@ -6,7 +6,7 @@
 #ifndef KENTAVR_GEOMETRY_H
 #define KENTAVR_GEOMETRY_H
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 struct Rect
 {
@@ -33,7 +33,7 @@ __inline int32_t larger(int32_t a, int32_t b)
 }
 //------------------------------------------------------------------------------------------------
 __inline Rect intersect(Rect clip, int32_t x, int32_t y, uint16_t w, uint16_t h);
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #include "geometry.tpp"
 //------------------------------------------------------------------------------------------------

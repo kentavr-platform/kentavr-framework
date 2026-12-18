@@ -11,7 +11,7 @@
 #include "../oled.h"
 //------------------------------------------------------------------------------------------------
 /** SSD1315_panel initialization. Each record starts with count and delay in milliseconds. */
-struct SSD1315_panel : display :: Oled_profile <128, 64>
+struct SSD1315_panel : DISPLAY :: Oled_profile <128, 64>
 {
     // clang-format off
     static __inline const uint8_t setup[] PROGMEM =
@@ -39,17 +39,17 @@ struct SSD1315_panel : display :: Oled_profile <128, 64>
 /** SSD1315 on four-wire SPI. Visible W x H at 0 degrees (128x64 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           MonoMode Mode = MonoMode :: Frame, class Panel = void>
-using Display_SSD1315_SPI = typename display :: Mono_type <
+using Display_SSD1315_SPI = typename DISPLAY :: Mono_type <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, SSD1315_panel>, Mode> :: type;
+    DISPLAY :: Sized_panel <W, H, Panel, SSD1315_panel>, Mode> :: type;
 //------------------------------------------------------------------------------------------------
 /** SSD1315 on I2C. Visible W x H at 0 degrees (128x64 built in).
  * Pass the seven-bit slave address to the constructor.
  */
 template <uint16_t W, uint16_t H, class Bus, class Reset = NC, MonoMode Mode = MonoMode :: Frame,
-          class Panel = void, uint8_t Packet = display :: default_packet>
-using Display_SSD1315_I2C = typename display :: Mono_type <
+          class Panel = void, uint8_t Packet = DISPLAY :: default_packet>
+using Display_SSD1315_I2C = typename DISPLAY :: Mono_type <
     Display_I2C <Bus, Reset, Packet>,
-    display :: Sized_panel <W, H, Panel, SSD1315_panel>, Mode> :: type;
+    DISPLAY :: Sized_panel <W, H, Panel, SSD1315_panel>, Mode> :: type;
 //------------------------------------------------------------------------------------------------
 #endif

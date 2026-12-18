@@ -16,7 +16,7 @@ template <class Target>
 class Graphics : public Target
 {
     using C    = typename Target :: color_type;
-    using Rect = display :: Rect;
+    using Rect = DISPLAY :: Rect;
 
     Rect clip{};
 

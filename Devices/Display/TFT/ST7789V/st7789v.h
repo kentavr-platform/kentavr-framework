@@ -11,7 +11,7 @@
 #include "../../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
 /** ST7789V initialization and mapping from visible pixels to controller RAM. */
-struct ST7789V_panel : display :: Tft_profile <240, 320, 240, 320, false, true>
+struct ST7789V_panel : DISPLAY :: Tft_profile <240, 320, 240, 320, false, true>
 {
     static constexpr uint32_t expected_id = 0x858552;
 
@@ -37,8 +37,8 @@ struct ST7789V_panel : display :: Tft_profile <240, 320, 240, 320, false, true>
 /** ST7789V on four-wire SPI. Visible W x H at 0 degrees (240x320 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = void>
-using Display_ST7789V = Graphics <display :: Tft <
+using Display_ST7789V = Graphics <DISPLAY :: Tft <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, ST7789V_panel>>>;
+    DISPLAY :: Sized_panel <W, H, Panel, ST7789V_panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

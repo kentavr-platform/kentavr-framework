@@ -11,7 +11,7 @@
 #include "../../Graphics/graphics.h"
 //------------------------------------------------------------------------------------------------
 /** ILI9488 initialization and mapping from visible pixels to controller RAM. */
-struct ILI9488_panel : display :: Tft_profile <320, 480, 320, 480, true, false, 0x66>
+struct ILI9488_panel : DISPLAY :: Tft_profile <320, 480, 320, 480, true, false, 0x66>
 {
     static constexpr bool id4 = true;
     static constexpr uint32_t expected_id = 0x9488;
@@ -35,8 +35,8 @@ struct ILI9488_panel : display :: Tft_profile <320, 480, 320, 480, true, false, 
 /** ILI9488 on four-wire SPI. Visible W x H at 0 degrees (320x480 built in). */
 template <uint16_t W, uint16_t H, class Bus, class CS, class DC, class Reset = NC,
           class Panel = void>
-using Display_ILI9488 = Graphics <display :: Tft <
+using Display_ILI9488 = Graphics <DISPLAY :: Tft <
     Display_SPI <Bus, CS, DC, Reset>,
-    display :: Sized_panel <W, H, Panel, ILI9488_panel>>>;
+    DISPLAY :: Sized_panel <W, H, Panel, ILI9488_panel>>>;
 //------------------------------------------------------------------------------------------------
 #endif

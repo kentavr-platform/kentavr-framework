@@ -6,7 +6,7 @@
 #ifndef KENTAVR_MONO_BUFFER_H
 #define KENTAVR_MONO_BUFFER_H
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 template <uint8_t Pages>
 struct Dirty
@@ -72,7 +72,7 @@ struct Mono_type <L, P, MonoMode :: Direct>
 {
     using type = Direct <L, P>;
 };
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #include "buffer.tpp"
 //------------------------------------------------------------------------------------------------

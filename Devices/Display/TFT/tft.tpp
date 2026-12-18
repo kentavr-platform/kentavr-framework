@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from tft.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 template <class L, class P>
 ResultCode Tft <L, P> :: command(uint8_t cmd, const uint8_t *p, uint8_t n)
@@ -128,7 +128,7 @@ ResultCode Tft <L, P> :: sequence()
         auto r = command(cmd, block, n);
         if(r != OK)
             return r;
-        wait_ms(ms);
+        mdelay(ms);
     }
     return OK;
 }
@@ -175,7 +175,7 @@ ResultCode Tft <L, P> :: initialize()
     if(r == OK)
         r = command(P :: inverted ? 0x21 : 0x20);
     if(r == OK)
-        r = fill_rect(0, 0, width(), height(), Colors :: black);
+        r = fill_rect(0, 0, width(), height(), COLORS :: black);
     if(r == OK)
         r = command(0x29);
     ready = r == OK;
@@ -322,5 +322,5 @@ ResultCode Tft <L, P> :: write_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t
     io.end();
     return r;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------

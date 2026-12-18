@@ -5,7 +5,7 @@
  *
  * WARNING! This file is included from graphics.h and must NOT be built.
 //----------------------------------------------------------------------------------------------*/
-namespace display
+namespace DISPLAY
 {
 __inline uint32_t decode(const Image_source &s, uint32_t &pos)
 {
@@ -75,7 +75,7 @@ ResultCode layout(const Font &font, Image_source s, Text_metrics *m, Emit emit)
     }
     return OK;
 }
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 template <class T>
 ResultCode Graphics <T> :: glyph5x7(Rect a, Flash_resource data, uint32_t offset, uint8_t dy, C fg)
@@ -124,21 +124,21 @@ ResultCode Graphics <T> :: glyph(int32_t x, int32_t y, const Font &font, const G
 {
     int32_t left = x + g.x_offset, top = y + font.baseline + g.y_offset;
     Rect a;
-    if constexpr(!display :: same <Background, decltype(nullptr)>)
+    if constexpr(!DISPLAY :: same <Background, decltype(nullptr)>)
     {
         if(!bg)
             return glyph(x, y, font, g, fg, nullptr);
-        int32_t l = display :: smaller(left, x), t = display :: smaller(top, y);
-        a = display :: intersect(clip, l, t, display :: larger(left + g.width, x + g.advance) - l,
-                                 display :: larger(top + g.height, y + font.line_height) - t);
+        int32_t l = DISPLAY :: smaller(left, x), t = DISPLAY :: smaller(top, y);
+        a = DISPLAY :: intersect(clip, l, t, DISPLAY :: larger(left + g.width, x + g.advance) - l,
+                                 DISPLAY :: larger(top + g.height, y + font.line_height) - t);
     }
     else
-        a = display :: intersect(clip, left, top, g.width, g.height);
+        a = DISPLAY :: intersect(clip, left, top, g.width, g.height);
     if(a.empty())
         return OK;
     // The clipped origin is at most one glyph outside its visible box.
     int16_t dx = a.left - left, dy = a.top - top;
-    if constexpr(display :: same <Background, decltype(nullptr)>)
+    if constexpr(DISPLAY :: same <Background, decltype(nullptr)>)
     {
         if(font.columns == 5)
             return glyph5x7(a, font.data, g.offset + dx, dy, fg);
@@ -171,7 +171,7 @@ ResultCode Graphics <T> :: draw_text(int16_t x, int16_t y, const Font &font, Str
 {
     if(!this->active())
         return ERR_BAD_MODE;
-    return display :: layout <false>(font, display :: string_source(text), nullptr,
+    return DISPLAY :: layout <false>(font, DISPLAY :: string_source(text), nullptr,
         [&](int32_t u, int32_t v, const Glyph &g)
         {
             return glyph(x + u, y + v, font, g, fg, bg);
@@ -183,7 +183,7 @@ template <class String>
 Text_metrics Graphics <T> :: measure_text(const Font &font, String text) const
 {
     Text_metrics m;
-    display :: layout <true>(font, display :: string_source(text), &m,
+    DISPLAY :: layout <true>(font, DISPLAY :: string_source(text), &m,
                              [](int32_t, int32_t, Glyph) { return OK; });
     return m;
 }

@@ -6,7 +6,7 @@
 #ifndef KENTAVR_DIRECT_H
 #define KENTAVR_DIRECT_H
 //------------------------------------------------------------------------------------------------
-namespace display
+namespace DISPLAY
 {
 /** Unbuffered, opaque writes of complete physical bytes. */
 template <class L, class P>
@@ -37,7 +37,7 @@ public:
     /** Direct writes complete synchronously. */
     ResultCode flush() const { return this->ready ? OK : ERR_BAD_MODE; }
 };
-} // namespace display
+} // namespace DISPLAY
 //------------------------------------------------------------------------------------------------
 #include "direct.tpp"
 //------------------------------------------------------------------------------------------------
