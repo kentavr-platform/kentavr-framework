@@ -65,5 +65,22 @@
 #include "Devices/Sensors/INA3221/INA3221.h"
 #include "Devices/Sensors/MAX6675/MAX6675.h"
 #include "Devices/RTC/DS3231/DS3231.h"
+
+// display drivers
+#include "Devices/Display/TFT/ST7796/st7796.h"
+#include "Devices/Display/TFT/ILI9341/ili9341.h"
+#include "Devices/Display/TFT/ILI9488/ili9488.h"
+#include "Devices/Display/TFT/ST7735S/st7735s.h"
+#include "Devices/Display/TFT/ST7789/st7789.h"
+#include "Devices/Display/TFT/ST7789V/st7789v.h"
+#include "Devices/Display/TFT/NV3007/nv3007.h"
+#include "Devices/Display/TFT/GC9A01/gc9a01.h"
+#include "Devices/Display/OLED/SSD1306/ssd1306.h"
+#include "Devices/Display/OLED/SSD1309/ssd1309.h"
+#include "Devices/Display/OLED/SSD1315/ssd1315.h"
+#include "Devices/Display/OLED/SH1106/sh1106.h"
+#include "Devices/Display/OLED/SH1107/sh1107.h"
+#include "Devices/Display/LCD/ST7565/st7565.h"
+#include "Devices/Display/LCD/ST7567S/st7567s.h"
 //------------------------------------------------------------------------------------------------
 #endif

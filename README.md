@@ -39,10 +39,23 @@ KentAVR does not try to hide the microcontroller. Registers, interrupts, buffers
 - **Static, object-like, and type-alias usage styles** for the same hardware interfaces
 - **No dynamic allocation required** by the framework's core hardware abstractions
 
+## Displays and graphics
+
+[Choose a display](Devices/Display/README.md#driver-matrix) by controller, native dimensions and bus. Color TFTs write pixels directly over SPI. Monochrome OLEDs and LCDs can use a full image buffer, a single page or direct writes for aligned text and icons.
+
+```cpp
+static Display_ILI9341 <240, 320, SPI0, D5, D7, D6> lcd;
+static Display_SSD1306_I2C <128, 64, I2C0, NC, MonoMode :: Page> oled(0x3c);
+```
+
+- [Initialize a display and draw the first image](Devices/Display/README.md#first-drawing-on-a-tft)
+- [Draw lines, shapes and bitmaps](Devices/Display/Graphics/README.md)
+- [Measure and draw UTF-8 text](Devices/Display/Fonts/README.md)
+- [Choose a monochrome memory mode](Devices/Display/Mono/README.md)
+
 ## Example
 
 ```cpp
-#include "Framework/core.h"
 #include "config.h"
 
 GPIO <B5> led;
